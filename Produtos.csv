@@ -1,0 +1,94 @@
+Codigo,Categoria,Nome,Descrição,Preço,Imagens
+01,Promoção,Promo 01,"X-Duplo, batata e refrigerante","29,99",01.png
+01,Promoção,Promo 02,"X-Burguer, 12 salgados variados e refrigerante","29,99",01.png
+01,Promoção,Promo 03,"X-Salada, 1 pastel e refrigerante","29,99",01.png
+01,Promoção,Promo 04,"X-Tudo, 5 salgados variados e refrigerante","29,99",01.png
+01,Promoção,Promo 05,"X-Salada, 6 nuggets e refrigerante","29,99",01.png
+01,Promoção,Promo 06,"X-Duplo, 6 nuggets e refrigerante","29,99",01.png
+01,Promoção,Promo 07,"X-Bacon, batata e refrigerante","29,99",01.png
+01,Promoção,Promo 08,"Hot dog simples, 12 salgados variados e refrigerante","29,99",01.png
+01,Promoção,Promo 09,2 pastéis e refrigerante,"29,99",01.png
+01,Promoção,Promo 10,"X-Frango, pastel e refrigerante","29,99",01.png
+01,Promoção,Promo 11,"Pastel, 12 Salgados variados e refrigerante","29,99",01.png
+12,Combo,Combo Casal,Acompanha 2 lanches X salada ou X cheddar ou X bacon a batata frita recheada mais 10 salgados sortidos,"54,99",12.png
+13,Combo,Combo Porção + 2 Lanches,"Acompanha batata frita recheada: mussarella ,catupiry, cheddar,Bacon,calabresa, maionese, ketchup, mostarda, barbecue, e orégano 
+Mais frango a passarinho 
+Calabresa fatiada acebolada
+Mais 1 X salada e 1 X cheddar
+Vai o molho da casa","136,00",13.png
+14,Combo,Comobo Familia Frango,"Acompanha 4 lanches x salada ou x cheddar 
+Frango a passarinho 
+Batata frita recheada: mussarella,catupiry, cheddar,bacon, calabresa, maionese,ketchup, mostarda,barbecue e orégano","123,90",14.png
+15,Combo,Combo Mega Familia + Anel de Cebola,"Acompanha 6 lanches 
+X salada ou x cheddar 
+500 gramas de anel de cebola 
+Mais o molho da casa
+Pães com gergilim","135,00",15.png
+16,Combo,Combo Casal + Anel de Cebola,"Acompanha 2 lanches x salada,x cheddar ou x bacon 
+250 gramas de anel de cebola 
+Mais a batata frita recheada","82,99",16.png
+17,Combo,Combo Familia,"Acompanha 4 lanches x salada ou x cheddar .
+15 salgados sortidos 
+A batata frita recheada","85,99",17.png
+18,Combo,Combo Mega Familia,"Acompanha 6 lanches (X salada ou x cheddar ,15 salgados a batata frita recheada.","92,99",18.png
+19,Combo,"Combo 2 lanches ,10 salgados ,batata frita recheada,frango a passarinho","Acompanha 2 lanches 
+X salada ,x cheddar ou x bacon
+10 salgados sortidos 
+Frango a passarinho 
+Mais 1 molho da casa de brinde","82,00",19.png
+20,Combo,Combo Porções,"500 gramas de anel de cebola 
+10 salgados 
+Frango a passarinho 
+Calabresa acebolada 
+VAI UM MOLHO VERDE DA CASA DE BRINDE","98,00",20.png
+21,Combo,Combo Lanche + Porções,"3 lanches (x salada ou x cheddar)
+250 gramas de anel de cebola
+10 Nuguets 
+700 gramas de batata frita recheada","129,00",21.png
+22,Combo,Combo 3 Lanches + Porções,"Acompanha  3 Lanches, 500 gramas de frango a passarinho e mais  500 gramas de  batata recheada ,acompanhada  ketchup, mostarda,maionese,barbecue ,cheddar ,catupiry, mussarella,Bacon,calabresa e orégano 
+Os lanches pode ser ,x- salada ou x-cheddar","99,99",22.png
+23,Combo,Combo Mega Familia + 500gr de Batata Recheada,"Acompanha 6 lanches x salada ou x cheddar 
+Mais 500 gramas de batata frita recheada .
+Batata acompanha 
+Mussarella ,catupiry, cheddar,ketchup, mostarda, barbecue, Bacon,calabresa e orégano","95,99",23.png
+24,Combo,Combo 50 Churros,"Sabor doce de leite
+Chocolate 
+Goiabada","37,99",24.png
+25,Lanches,Hamburguer,"Pão, cheddar cremoso e hamburguer","9,99",25.png
+26,Lanches,X-Burguer,"Pão, cheddar fatiado e hamburguer","11,99",26.png
+27,Lanches,X-Duplo,"Pão, cheddar fatiado, e 2 hamburguer","15,99",27.png
+28,Lanches,X-Salada,"Pão, cheddar fatiado, alface, tomate hamburguer","13,99",28.png
+29,Lanches,X-Frango,"Pão, cheddar fatiado, steak de frango, alface e tomate","15,99",29.png
+30,Lanches,X-Bacon,"Pão, cheddar fatiado, alface, tomate, bacon e hamburguer","15,99",30.png
+31,Lanches,X-Cabrabesa,"Pão, cheddar fatiada, calabresa fatiada e acebolada, alface e tomate","15,99",31.png
+32,Lanches,X-Tudo,"Pão, cheddar fatiado, 2 hamburgueres, ovo, bacon, alface e tomate","17,99",32.png
+33,Lanches,Lanche Artesanal,"Hambúrguer de carne  artesanal , cada lanche vai 2 hambúrgueres de 80 gramas,maionese, cheddar cremoso, cheddar fatiado,molho grill,molho da casa ,um pouco de barbecue, alface ,Tomate, cebola.","32,00",33.png
+34,Porções,Batata Mega Deu Fome 1Kg,"Batata recheada com :mussarela, catupiry, cheddar, Bacon, calabresa, maionese, ketchup, mostarda, barbecue e orégano
+Peso da batata e inatura","46,00",34.png
+35,Massas,Nhoque recheado presunto e queijo,Nhoque 1 kilo congelado,"27,00",35.png
+36,Massas,Nhoque recheado calabresa,Nhoque 1 kilo congelado,"27,00",36.png
+37,Massas,Nhoque Tradicional,"Nhoque ao molho bolonhesa 
+1 kilo ( quentinho) já garanta o seu pro almoço, janta","26,99",37.png
+38,Massas,Nhoque tradicional congelado,Nhoque 1 kilo congelado,"16,99",38.png
+39,Porções,Proção Batata + Frango + Molho Verde,Porção com batata com 500 gramas frango .E acompanha o molho verde da casa,"46,00",39.png
+40,Porções,Batata Deu Fome 700gr,"Nessa batata acompanha: mussarella ,catupiry,cheddar,ketchup ,mostarda, maionese,barbecue,bacon,calabresa e orégano.","36,00",40.png
+41,Porções,Porção Batata 700gr + Frango a Passarinho 1kg + Molho Verde,Porção de batata 700gramas com 1 kilo de frango a passarinho.Acompanha molho verde,"89,99",41.png
+42,Lanches,Dogão,"Acompanha maionese ,2 salsichas ,ketchup, mostarda, barbecue, cheddar ,catupiry, saladinha, mussarella ,Bacon, calabresa e batata palha","21,00",42.png
+43,Doces,Churros,"Churros doce de leite ,chocolate e goiaba
+20 Churros","22,99",43.png
+44,Molhos,Molho Verde,Molho Verde da Casa,"5,00",44.png
+45,Porções,Proção 50 Salgados Sortidos + Batata Recheada,Porção de 50 salgados sortidos mais 700 gramas de batata frita recheada ( brinde molho verde da casa ),"76,99",45.png
+46,Porções,Porção de Frango Pequena,Porção de frango pequena mais molho da casa,"25,99",46.png
+47,Salgados,Salgados Sortidos 50 unidades,"Salgados sortidos, fresquinho,fritos na hora e vai 1 molho da casa de brinde","37,99",47.png
+48,Salgados,Salgados Sortidos Cento,"Salgados sortidos, fresquinho,fritos na hora","63,00",48.png
+49,Porções,Anel de Cebola + Molho Verde,"Anel de Cebola  500 gramas + molho verde
+Sequinhas, fritamos na hora","40,99",49.png
+50,Doces,Bolo de Pote 250gr,250 gramas bem caprichados e molhadinhos,"14,99",50.png
+51,Doces,Canjica Paçoca,"Deliciosa canjica de paçoca, cremosa. Potinho 240 ml","9,99",51.png
+52,Porções,Porção de Batata Recheada + Frango a Pasarinho + Calabresa Acebolada,"700 gramas de batata frita recheada mais frango a passarinho, mais a calabresa acebolada e molho da casa .
+Essa porção vai na caixa pizza tam 35","102,00",52.png
+53,Porções,Porção de Batata Recheada + Frango a Pasarinho + Calabresa Acebolada,"Acompanha 700 gramas de batata frita recheada: mussarella ,catupiry, cheddar,Bacon,maionese,ketchup, mostarda, barbecue, orégano e calabresa .
+Mais a calabresa acebolada, mais frango a passarinho. 
+Vai molho verde da casa .
+Mais 10 salgados mistos 
+Caixa tam 30","128,00",53.png

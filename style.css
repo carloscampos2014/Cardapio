@@ -1,0 +1,108 @@
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #ffffff; /* Fundo branco para impressão */
+    color: #333333; /* Cor de texto padrão */
+}
+.container {
+    max-width: 800px; /* Largura máxima para uma página de impressão */
+    margin: 0 auto; /* Centraliza o conteúdo */
+    padding: 2rem;
+}
+/* Estilos específicos para itens do menu */
+.menu-item {
+    display: flex;
+    flex-direction: column; /* Imagem acima do texto */
+    align-items: flex-start; /* Alinha o conteúdo (imagem e texto) à esquerda */
+    text-align: left; /* Alinha o texto à esquerda */
+    margin-bottom: 2rem; /* Mais espaço entre os itens */
+    border-bottom: 1px solid #e5e7eb; /* Linha divisória */
+    padding-bottom: 1.5rem;
+}
+.menu-item:last-child {
+    border-bottom: none; /* Remove a linha do último item */
+    padding-bottom: 0;
+}
+.menu-item-content {
+    flex-grow: 1;
+    padding-top: 1rem; /* Espaço entre imagem e texto */
+    padding-left: 0; /* Garante que não há padding lateral extra */
+    padding-right: 0; /* Garante que não há padding lateral extra */
+    width: 100%; /* Ocupa a largura total */
+}
+.menu-item-image {
+    width: 100%; /* Ocupa a largura total do contêiner do item */
+    max-width: 518px; /* AUMENTADO EM MAIS 80% (288px * 1.8 = ~518px) */
+    height: auto; /* Mantém proporção */
+    aspect-ratio: 4 / 3; /* Define uma proporção de 4:3 se a imagem não tiver uma intrínseca */
+    flex-shrink: 0;
+    border-radius: 0.375rem; /* rounded-md */
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #e0e0e0; /* Fundo cinza claro para placeholder */
+    color: #6b7280; /* Texto cinza escuro */
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.2;
+    padding: 5px;
+    margin: 0 auto; /* CENTRALIZA O QUADRO DA IMAGEM */
+}
+.menu-item-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.category-title {
+    font-size: 2.25rem; /* text-4xl */
+    font-weight: 700; /* font-bold */
+    color: #1f2937; /* gray-900 */
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid #facc15; /* Linha amarela para categorias */
+    padding-bottom: 0.5rem;
+    text-align: left; /* Título da categoria alinhado à esquerda */
+}
+.price {
+    font-size: 1.5rem; /* text-2xl */
+    font-weight: 700; /* font-bold */
+    color: #1f2937; /* gray-900 */
+}
+.old-price {
+    font-size: 0.875rem; /* text-sm */
+    color: #6b7280; /* gray-500 */
+    text-decoration: line-through;
+    margin-left: 0.5rem;
+}
+.promo-text {
+    font-size: 0.75rem; /* text-xs */
+    font-weight: 500; /* font-medium */
+    color: #10b981; /* green-600 */
+    margin-top: 0.5rem;
+}
+
+/* Estilos para impressão */
+@media print {
+    .category-page-wrapper {
+        page-break-after: always; /* Cada categoria em uma nova página */
+        position: relative; /* Para o rodapé absoluto funcionar dentro */
+        padding-bottom: 3rem; /* Espaço para o rodapé */
+    }
+    .category-page-wrapper:last-of-type {
+        page-break-after: avoid; /* Evita quebra de página extra no final */
+    }
+    /* Esconder o rodapé global para evitar duplicidade */
+    .global-footer {
+        display: none;
+    }
+    /* Estilo para o rodapé que aparece em cada página impressa */
+    .print-footer-per-category {
+        position: absolute; /* Fixa o rodapé na parte inferior da "página" da categoria */
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background-color: #ffffff; /* Garante fundo branco para o rodapé */
+        border-top: 1px solid #e5e7eb; /* Linha acima do rodapé */
+        padding: 0.5rem 0; /* Espaçamento interno */
+    }
+}

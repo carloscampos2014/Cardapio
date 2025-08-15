@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardápio Online - Deu Fome Lanches e Salgados</title>
+    <!-- Inclui o CDN do Tailwind CSS para estilização -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+</head>
+<body class="antialiased">
+    <div class="container bg-white shadow-lg rounded-lg my-8">
+        <!-- Título principal do Cardápio -->
+        <h1 class="text-5xl font-bold text-center text-gray-900 mb-8 pt-4">Nosso Cardápio</h1>
+
+        <script>
+            // Função para parsear CSV em um array de objetos (versão mais robusta)
+            function parseCSV(csv) {
+                console.log("Iniciando parseCSV...");
+                // Remove BOM se presente
+                if (csv.charCodeAt(0) === 0xFEFF) {
+                    csv = csv.substring(1);
+                }
+
+                const lines = csv.split(/\r?\n/).filter(line => line.trim() !== '');
+                console.log("Linhas encontradas:", lines.length);
+                if (lines.length === 0) return [];
+
+                // Regex para split de CSV que lida com vírgulas dentro de aspas duplas
+                const splitter = /(?:\"([^\"]*(?:\"\"[^\"]*)*)\"|([^,]*))(?:,|$)/g;
+
+                const headers = [];
+                let headerLine = lines[0];
+                let headerMatch;
+                splitter.lastIndex = 0; // Resetar index para a primeira linha
+                while ((headerMatch = splitter.exec(headerLine)) !== null) {
+                    // Usar o grupo capturado (1 para quoted, 2 para unquoted)
+                    headers.push((headerMatch[1] || headerMatch[2] || '').trim().replace(/""/g, '"'));
+                    if (splitter.lastIndex === headerLine.length && headerMatch[0] === '') break; // Lida com campos vazios no final
+                }
+                console.log("Cabeçalhos:", headers);
+
+                const data = [];
+                for (let i = 1; i < lines.length; i++) {
+                    const currentLine = lines[i];
+                    if (currentLine.trim() === '') continue; // Pula linhas vazias
+
+                    console.log(`Processando linha ${i}: "${currentLine}"`);
+                    const values = [];
+                    let match;
+                    splitter.lastIndex = 0; // Resetar index para cada nova linha
+                    while ((match = splitter.exec(currentLine)) !== null) {
+                        // Usar o grupo capturado (1 para quoted, 2 para unquoted)
+                        values.push((match[1] || match[2] || '').trim().replace(/""/g, '"'));
+                        if (splitter.lastIndex === currentLine.length && match[0] === '') break; // Lida com campos vazios no final
+                    }
+
+                    console.log(`Valores parseados para linha ${i}:`, values);
+
+                    if (values.length === headers.length) {
+                        const item = {};
+                        for (let k = 0; k < headers.length; k++) {
+                            item[headers[k]] = values[k];
+                        }
+                        data.push(item);
+                        console.log(`Objeto do item ${i}:`, item);
+                    } else {
+                        console.warn(`Aviso: Linha ${i} tem número de colunas diferente dos cabeçalhos. Ignorando.`);
+                        console.warn(`Esperado: ${headers.length}, Encontrado: ${values.length}`);
+                        console.warn(`Linha problemática: "${currentLine}"`);
+                    }
+                }
+                return data;
+            }
+
+            // Dados dos arquivos CSV (AGORA EMBUTIDOS DIRETAMENTE NO CÓDIGO)
+            const produtosCSV = `Codigo,Categoria,Nome,Descrição,Preço,Imagens
+01,Promoção,Promo 01,"X-Duplo, batata e refrigerante","29,99",01.png
+02,Promoção,Promo 02,"X-Hambúrguer, 12 salgados variados e refrigerante","29,99",01.png
+03,Promoção,Promo 03,"X-Salada, 1 pastel e refrigerante","29,99",01.png
+04,Promoção,Promo 04,"X-Tudo, 5 salgados variados e refrigerante","29,99",01.png
+05,Promoção,Promo 05,"X-Salada, 6 nuggets e refrigerante","29,99",01.png
+06,Promoção,Promo 06,"X-Duplo, 6 nuggets e refrigerante","29,99",01.png
+07,Promoção,Promo 07,"X-Bacon, batata e refrigerante","29,99",01.png
+08,Promoção,Promo 08,"Hot dog simples, 12 salgados variados e refrigerante","29,99",01.png
+09,Promoção,Promo 09,2 pastéis e refrigerante,"29,99",01.png
+10,Promoção,Promo 10,"X-Frango, pastel e refrigerante","29,99",01.png
+11,Promoção,Promo 11,"Pastel, 12 salgados variados e refrigerante","29,99",01.png
+12,Combo,Combo Casal,Acompanha 2 lanches X-Salada ou X-Cheddar ou X-Bacon, batata frita recheada mais 10 salgados sortidos,"54,99",12.png
+13,Combo,Combo Porção + 2 Lanches,"Acompanha batata frita recheada: mussarela, catupiry, cheddar, bacon, calabresa, maionese, ketchup, mostarda, barbecue e orégano. Mais frango a passarinho, calabresa fatiada acebolada, mais 1 X-Salada e 1 X-Cheddar. Acompanha o molho da casa.","136,00",13.png
+14,Combo,Combo Família Frango,"Acompanha 4 lanches X-Salada ou X-Cheddar. Frango a passarinho, batata frita recheada: mussarela, catupiry, cheddar, bacon, calabresa, maionese, ketchup, mostarda, barbecue e orégano.","123,90",14.png
+15,Combo,Combo Mega Família + Anel de Cebola,"Acompanha 6 lanches X-Salada ou X-Cheddar. 500 gramas de anel de cebola. Mais o molho da casa. Pães com gergilim.","135,00",15.png
+16,Combo,Combo Casal + Anel de Cebola,"Acompanha 2 lanches X-Salada, X-Cheddar ou X-Bacon. 250 gramas de anel de cebola. Mais a batata frita recheada.","82,99",16.png
+17,Combo,Combo Família,"Acompanha 4 lanches X-Salada ou X-Cheddar. 15 salgados sortidos. A batata frita recheada.","85,99",17.png
+18,Combo,Combo Mega Família,"Acompanha 6 lanches (X-Salada ou X-Cheddar), 15 salgados, a batata frita recheada.","92,99",18.png
+19,Combo,"Combo 2 lanches, 10 salgados, batata frita recheada, frango a passarinho","Acompanha 2 lanches X-Salada, X-Cheddar ou X-Bacon. 10 salgados sortidos. Frango a passarinho. Mais 1 molho da casa de brinde.","82,00",19.png
+20,Combo,Combo Porções,"500 gramas de anel de cebola. 10 salgados. Frango a passarinho. Calabresa acebolada. Vai um molho verde da casa de brinde.","98,00",20.png
+21,Combo,Combo Lanche + Porções,"3 lanches (X-Salada ou X-Cheddar). 250 gramas de anel de cebola. 10 Nuggets. 700 gramas de batata frita recheada.","129,00",21.png
+22,Combo,Combo 3 Lanches + Porções,"Acompanha 3 lanches, 500 gramas de frango a passarinho e mais 500 gramas de batata recheada, acompanhada de ketchup, mostarda, maionese, barbecue, cheddar, catupiry, mussarela, bacon, calabresa e orégano. Os lanches podem ser X-Salada ou X-Cheddar.","99,99",22.png
+23,Combo,Combo Mega Família + 500gr de Batata Recheada,"Acompanha 6 lanches X-Salada ou X-Cheddar. Mais 500 gramas de batata frita recheada. Batata acompanha mussarela, catupiry, cheddar, ketchup, mostarda, barbecue, bacon, calabresa e orégano.","95,99",23.png
+24,Combo,Combo 50 Churros,"Sabor doce de leite, chocolate e goiabada.","37,99",24.png
+25,Lanches,Hambúrguer,"Pão, cheddar cremoso e hambúrguer.","9,99",25.png
+26,Lanches,X-Hambúrguer,"Pão, cheddar fatiado e hambúrguer.","11,99",26.png
+27,Lanches,X-Duplo,"Pão, cheddar fatiado e 2 hambúrgueres.","15,99",27.png
+28,Lanches,X-Salada,"Pão, cheddar fatiado, alface, tomate, hambúrguer.","13,99",28.png
+29,Lanches,X-Frango,"Pão, cheddar fatiado, steak de frango, alface e tomate.","15,99",29.png
+30,Lanches,X-Bacon,"Pão, cheddar fatiado, alface, tomate, bacon e hambúrguer.","15,99",30.png
+31,Lanches,X-Calabresa,"Pão, cheddar fatiado, calabresa fatiada e acebolada, alface e tomate.","15,99",31.png
+32,Lanches,X-Tudo,"Pão, cheddar fatiado, 2 hambúrgueres, ovo, bacon, alface e tomate.","17,99",32.png
+33,Lanches,Lanche Artesanal,"Hambúrguer de carne artesanal. Cada lanche vai 2 hambúrgueres de 80 gramas, maionese, cheddar cremoso, cheddar fatiado, molho grill, molho da casa, um pouco de barbecue, alface, tomate, cebola.","32,00",33.png
+34,Porções,Batata Mega Deu Fome 1Kg,"Batata recheada com: mussarela, catupiry, cheddar, bacon, calabresa, maionese, ketchup, mostarda, barbecue e orégano. Peso da batata in natura.","46,00",34.png
+35,Massas,Nhoque recheado presunto e queijo,Nhoque 1 quilo congelado.","27,00",35.png
+36,Massas,Nhoque recheado calabresa,Nhoque 1 quilo congelado.","27,00",36.png
+37,Massas,Nhoque Tradicional,"Nhoque ao molho bolonhesa. 1 quilo (quentinho). Já garanta o seu para o almoço ou jantar.","26,99",37.png
+38,Massas,Nhoque tradicional congelado,Nhoque 1 quilo congelado.","16,99",38.png
+39,Porções,Porção Batata + Frango + Molho Verde,Porção com 500 gramas de batata e frango. Acompanha o molho verde da casa.","46,00",39.png
+40,Porções,Batata Deu Fome 700gr,"Nessa batata acompanha: mussarela, catupiry, cheddar, ketchup, mostarda, maionese, barbecue, bacon, calabresa e orégano.","36,00",40.png
+41,Porções,Porção Batata 700gr + Frango a Passarinho 1kg + Molho Verde,Porção de batata 700 gramas com 1 quilo de frango a passarinho. Acompanha molho verde.","89,99",41.png
+42,Lanches,Dogão,"Acompanha maionese, 2 salsichas, ketchup, mostarda, barbecue, cheddar, catupiry, saladinha, mussarela, bacon, calabresa e batata palha.","21,00",42.png
+43,Doces,Churros,"Churros doce de leite, chocolate e goiaba. 20 churros.","22,99",43.png
+44,Molhos,Molho Verde,Molho Verde da Casa.","5,00",44.png
+45,Porções,Porção 50 Salgados Sortidos + Batata Recheada,Porção de 50 salgados sortidos mais 700 gramas de batata frita recheada (brinde molho verde da casa).","76,99",45.png
+46,Porções,Porção de Frango Pequena,Porção de frango pequena mais molho da casa.","25,99",46.png
+47,Salgados,Salgados Sortidos 50 unidades,"Salgados sortidos, fresquinhos, fritos na hora e vai 1 molho da casa de brinde.","37,99",47.png
+48,Salgados,Salgados Sortidos Cento,"Salgados sortidos, fresquinhos, fritos na hora.","63,00",48.png
+49,Porções,Anel de Cebola + Molho Verde,"Anel de Cebola 500 gramas + molho verde. Sequinhos, fritamos na hora.","40,99",49.png
+50,Doces,Bolo de Pote 250gr,250 gramas bem caprichados e molhadinhos.","14,99",50.png
+51,Doces,Canjica de Paçoca,"Deliciosa canjica de paçoca, cremosa. Potinho 240 ml.","9,99",51.png
+52,Porções,Porção de Batata Recheada + Frango a Passarinho + Calabresa Acebolada,"700 gramas de batata frita recheada mais frango a passarinho, mais a calabresa acebolada e molho da casa. Essa porção vai na caixa pizza tam 35.","102,00",52.png
+53,Porções,Porção de Batata Recheada + Frango a Passarinho + Calabresa Acebolada Completa,"Acompanha 700 gramas de batata frita recheada: mussarela, catupiry, cheddar, bacon, maionese, ketchup, mostarda, barbecue, orégano e calabresa. Mais a calabresa acebolada, mais frango a passarinho. Vai molho verde da casa. Mais 10 salgados mistos. Caixa tam 30.","128,00",53.png`;
+
+            const categoriasCSV = `Nome
+Promoção
+Combo
+Lanches
+Porções
+Massas
+Doces
+Salgados
+Molhos`;
+
+            let produtosData = parseCSV(produtosCSV);
+            const categoriasOrder = parseCSV(categoriasCSV).map(c => c.Nome);
+
+            // Gerar o HTML do cardápio inicialmente
+            function renderMenu() {
+                const mainContent = document.querySelector('.container');
+                // Limpa o conteúdo existente, exceto o título principal
+                Array.from(mainContent.querySelectorAll('section, .category-page-wrapper, .global-footer')).forEach(el => el.remove());
+
+                let menuHtml = '';
+
+                categoriasOrder.forEach((categoryName) => {
+                    const items = produtosData.filter(p => p.Categoria === categoryName);
+                    if (items && items.length > 0) {
+                        // Wrapper para a quebra de página da categoria e o rodapé
+                        menuHtml += `<div class="category-page-wrapper">`;
+                        menuHtml += `
+                            <section class="mb-10">
+                                <h2 class="category-title">${categoryName}</h2>
+                                <div>
+                        `;
+                        items.forEach(item => {
+                            const precoFormatado = item.Preço.replace('.', ',').replace('"', '');
+                            let oldPriceHtml = '';
+
+                            // Construir o caminho relativo da imagem
+                            const imagePath = item.Imagens && item.Imagens.trim() !== ''
+                                ? `imagens/${item.Imagens}`
+                                : `https://placehold.co/250x187/e0e0e0/ffffff?text=Sem+Imagem`; // Fallback genérico
+
+                            menuHtml += `
+                                <div class="menu-item">
+                                    <div class="menu-item-image">
+                                        <img src="${imagePath}" alt="${item.Nome}" onerror="this.onerror=null;this.src='https://placehold.co/250x187/e0e0e0/ffffff?text=Sem+Imagem';">
+                                    </div>
+                                    <div class="menu-item-content">
+                                        <h3 class="text-xl font-semibold text-gray-900 mb-1">${item.Nome}</h3>
+                                        <p class="text-gray-700 text-base mb-2">${item.Descrição}</p>
+                                        <div class="flex items-baseline justify-start">
+                                            <span class="price">R$${precoFormatado}</span>
+                                            ${oldPriceHtml}
+                                        </div>
+                                        ${item.Categoria === 'Promoção' && !item.Nome.includes('Combo') ? '<p class="promo-text">Oferta especial!</p>' : ''}
+                                    </div>
+                                </div>
+                            `;
+                        });
+                        menuHtml += `
+                                    </div>
+                                </section>
+                                <!-- Rodapé duplicado para cada categoria para impressão em página separada -->
+                                <footer class="text-center text-gray-600 text-sm mt-10 pb-4 print-footer-per-category">
+                                    <p>Deu Fome Lanches e Salgados</p>
+                                </footer>
+                            </div> <!-- Fecha category-page-wrapper -->
+                        `;
+                    }});
+
+                    // Inserir o HTML gerado no mainContent.
+                    mainContent.insertAdjacentHTML('beforeend', menuHtml);
+
+                    // Re-apenda o rodapé global para garantir que ele esteja no final do DOM principal
+                    const globalFooter = document.querySelector('.global-footer');
+                    if (globalFooter) {
+                        mainContent.appendChild(globalFooter);
+                    }
+
+            }
+
+            // Chamar a função para carregar dados e renderizar o menu
+            document.addEventListener('DOMContentLoaded', renderMenu);
+        </script>
+
+        <!-- Rodapé global (será oculto na impressão para evitar duplicidade com o rodapé por categoria) -->
+        <footer class="text-center text-gray-600 text-sm mt-10 pb-4 global-footer">
+            <p>Deu Fome Lanches e Salgados</p>
+        </footer>
+    </div>
+</body>
+</html>
